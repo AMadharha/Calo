@@ -1,0 +1,24 @@
+{
+  "retrieved": "2026-12-02",
+  "retrievedBySource": {
+    "tacobell": "2026-12-03",
+    "pizza-pizza": "2026-12-03",
+    "popeyes": "2026-12-05",
+    "kfc": "2026-12-05",
+    "dairy-queen": "2026-12-05",
+    "little-caesars": "2026-12-05",
+    "dominos": "2026-12-05"
+  },
+  "sources": {
+    "wendys": "https://www.wendys.com/sites/default/files/styles/max_325x325/public/2026-11/wendys-logo.png?itok=8CTzVwWO",
+    "mcdonalds": "https://www.mcdonalds.com/content/dam/sites/ca/nfl/icons/McD-squareLogo.png",
+    "subway": "https://newsroom.subway.com/download/Subway+Choicemark.png",
+    "tacobell": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/66/df/b6/66dfb6c5-8244-70fb-5569-6a7225811b90/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
+    "pizza-pizza": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/18/89/1f/18891f6a-c07d-9c9d-678d-c9e7cfc2b2e6/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+    "popeyes": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3e/13/2c/3e132c48-888a-6a95-7742-b8cfbfe92a4d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.png",
+    "kfc": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5a/cb/86/5acb86b5-39c2-e71a-3e48-4a8dd721d7df/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.png",
+    "dairy-queen": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/9e/e7/09/9ee70968-c952-d168-879c-cdb66bd25096/AppIcon-0-1x_U007emarketing-0-6-0-85-220.png/256x256bb.png",
+    "little-caesars": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/71/62/79/7162790c-afdb-af41-9c34-68186fb08e3d/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/256x256bb.png",
+    "dominos": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/eb/33/27/eb3327a8-2e2c-f5b2-8855-411091d79944/AppIcon-0-0-1x_U007emarketing-0-6-0-sRGB-85-220.png/256x256bb.png"
+  }
+}

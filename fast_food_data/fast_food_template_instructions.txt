@@ -1,0 +1,108 @@
+FAST FOOD CSV FORMAT (version 1)
+
+Copy fast_food_template.csv to a restaurant-specific file and add data below
+the header. The template is intentionally empty so example foods cannot be
+accidentally imported. Keep all column names, including unused columns.
+
+One row represents one menu item, size, and preparation in one market.
+Use separate rows and IDs for small/medium/large, different preparations,
+and individual ingredients versus complete meals. All nutrition in a row
+must describe exactly the serving_size and serving_unit in that row.
+
+REQUIRED VALUES
+
+source: Stable lowercase restaurant identifier, e.g. subway or burger-king.
+external_key: Stable item identifier unique within that source. Include the
+  market and size/variant, e.g. ca-italian-bread-6-inch. Use an official ID
+  when available, otherwise assign one and keep it across future updates.
+  Do not include nutrition values, publication dates, or row numbers in IDs.
+  The importer updates by (source, external_key) and rejects
+  duplicate keys within an input file.
+brand: Display name, up to 200 characters, e.g. Subway.
+market: Country/region, e.g. Canada. Keep spelling consistent.
+item_name: Display name, up to 200 characters. Include size/variant so items
+  can be distinguished in the app, e.g. 6-inch Italian bread.
+serving_size: Numeric weight or volume for the nutrition values. Normally
+  greater than 0 and no more than 1000000. Preserve a published zero as 0
+  and explain it in serving_notes; these rows must be view-only, as in the
+  existing Subway catalog. Do not substitute 1 for an unknown weight.
+serving_unit: Exactly g, ml, or serving. Do not assume 1 ml equals 1 g.
+  When nutrition is per menu portion without a weight/volume, use
+  serving_size = 1 and serving_unit = serving. Put descriptions such as
+  "1 burger" in serving_notes. Fractional servings can be logged.
+
+NUTRITION VALUES (all may be blank when not published)
+
+calories_kcal: Calories in kcal.
+Gram columns: total_fat_g, saturated_fat_g, polyunsaturated_fat_g,
+  monounsaturated_fat_g, trans_fat_g, total_carbohydrate_g, dietary_fiber_g,
+  sugars_g, added_sugars_g, sugar_alcohols_g, protein_g.
+Milligram columns: cholesterol_mg, sodium_mg, potassium_mg.
+Percent daily value columns: vitamin_a_pct_dv, vitamin_c_pct_dv,
+  calcium_pct_dv, iron_pct_dv, vitamin_d_pct_dv.
+  Enter 15 for 15%, not 0.15 or "15%". Preserve the source's daily-value
+  basis; document it in source_notes if given. Do not put mg, mcg, or IU
+  amounts into these columns without a documented conversion.
+
+Use nonnegative numbers with a decimal point and no unit symbols or
+thousands separators. Blank means unknown; 0 means a reported zero.
+Do not enter N/A, dashes, "trace", or values such as "<1" in numeric cells.
+For a qualified value, leave the numeric cell blank and preserve the exact
+statement in source_notes. Never guess missing nutrition.
+
+OPTIONAL CONTEXT
+
+section: Broad menu group, e.g. Sandwiches or Drinks.
+subcategory: More specific group, e.g. Hot drinks.
+serving_notes: Serving description, included toppings, or scaling notes.
+regional_or_limited_time: true, false, or blank when unknown.
+source_notes: Qualifications, assumptions, conversions, or source caveats.
+source_edition: Source publication date/version, e.g. October 2026.
+source_file: Original source filename, if available.
+source_page: Source page number or page range, if applicable.
+source_url: Original source URL, if available; importing should work offline.
+
+CSV RULES
+
+Save as UTF-8 comma-separated CSV. Use one header row, no title or totals.
+Every row must have the same 36 columns as the template.
+Quote fields containing commas, double quotes, or newlines. Escape an
+embedded double quote by doubling it, e.g. "6"" Italian" for 6" Italian.
+Spreadsheet CSV export normally handles quoting automatically.
+
+EXAMPLE FIELD VALUES (illustrative structure using the existing Subway data)
+
+source = subway
+external_key = ca-italian-bread-6-inch
+brand = Subway
+market = Canada
+section = Breads & Condiments
+subcategory = Breads
+item_name = 6" Italian
+serving_size = 71
+serving_unit = g
+calories_kcal = 210
+total_fat_g = 2
+protein_g = 8
+source_file = CAN_Nutrition_ENG_9-16-26.pdf
+source_page = 2
+Fill other published nutrients from the source; leave unknown ones blank.
+
+IMPORTER IMPLEMENTATION NOTE
+
+src/restaurant-import.js provides readRestaurantFoods(filePath, options)
+and importRestaurant(database, filePath, options). It maps all 20 nutrients,
+preserves optional context, validates before writing, and updates by source
+and external_key. An optional source override supplies a stable catalog ID
+when the input source column contains a descriptive label.
+
+Startup loads the catalogs registered in src/database.js and the original
+Subway catalog. To add a restaurant, register its CSV and add a source button
+in src/renderer/. The empty template and unregistered CSVs remain examples or
+local inputs until they are registered.
+
+To adapt existing Subway data: rename serving_size_g to serving_size, add
+serving_unit = g and source = subway, and fill the new columns. For existing
+database entries, preserve the current external key (the JSON array of
+market, section, subcategory, item_name) or explicitly migrate those keys
+to avoid duplicates. Preserve published zero-weight entries as view-only.

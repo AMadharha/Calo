@@ -1,0 +1,25 @@
+appId: com.calo.desktop
+productName: Calo
+asar: true
+directories:
+  output: release
+files:
+  - package.json
+  - src/*.js
+  - src/renderer/*.{html,css,js}
+  - src/renderer/assets/logos/*.{png,jpg,json}
+  - fast_food_data/{dairy_queen,dominos,kfc,little_caesars,mcdonalds,pizza_pizza,popeyes,subway,tacobell,wendys}.csv
+win:
+  target:
+    - target: nsis
+      arch: x64
+nsis:
+  oneClick: false
+  perMachine: false
+  selectPerMachineByDefault: false
+  allowToChangeInstallationDirectory: true
+  createStartMenuShortcut: true
+  createDesktopShortcut: false
+  runAfterFinish: false
+  deleteAppDataOnUninstall: false
+  artifactName: ${productName} Setup ${version}.${ext}

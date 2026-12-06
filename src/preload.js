@@ -1,0 +1,25 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('calo', {
+  exportNutrition: (date) => ipcRenderer.invoke('nutrition:export', date),
+  getSettings: () => ipcRenderer.invoke('settings:get'),
+  saveSettings: (input) => ipcRenderer.invoke('settings:save', input),
+  getDashboard: (date) => ipcRenderer.invoke('dashboard:get', date),
+  saveGoal: (metric, goal) => ipcRenderer.invoke('goal:save', metric, goal),
+  listFoods: (source) => ipcRenderer.invoke('foods:list', source),
+  getFood: (id) => ipcRenderer.invoke('foods:get', id),
+  createFood: (food) => ipcRenderer.invoke('foods:create', food),
+  updateFood: (id, food) => ipcRenderer.invoke('foods:update', id, food),
+  deleteFood: (id) => ipcRenderer.invoke('foods:delete', id),
+  logFood: (id, amount, date) => ipcRenderer.invoke('foods:log', id, amount, date),
+  quickAddFood: (food, date) => ipcRenderer.invoke('log:quick-add', food, date),
+  getLog: (date) => ipcRenderer.invoke('log:get', date),
+  deleteLogEntry: (id) => ipcRenderer.invoke('log:delete', id),
+  getWeeklyStatistics: (date) => ipcRenderer.invoke('statistics:week', date),
+  getMonthlyStatistics: (date) => ipcRenderer.invoke('statistics:month', date),
+  getCalorieCalculator: () => ipcRenderer.invoke('calorie-calculator:get'),
+  saveCalorieCalculator: (draft) => ipcRenderer.invoke('calorie-calculator:save', draft),
+  flushCalorieCalculator: (draft) => ipcRenderer.sendSync('calorie-calculator:flush', draft),
+  getWeight: (date) => ipcRenderer.invoke('weight:get', date),
+  saveWeight: (date, pounds) => ipcRenderer.invoke('weight:save', date, pounds),
+});
