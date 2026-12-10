@@ -24,7 +24,7 @@ npm.cmd ci
 npm.cmd run dist:win
 ```
 
-The result is `release/Calo Setup <version>.exe`. The installer defaults to the current user, lets you choose the installation folder, and adds a **Calo** shortcut to the Start menu. Calo's frontend is served from the packaged local files. Building the installer may download Electron and NSIS, and installing and running the finished app works offline.
+The result is `release/Calo Setup <version>.exe`. The installer defaults to the current user, lets you choose the installation folder, and adds **Calo** shortcuts to the desktop and Start menu. Calo's frontend is served from the packaged local files. Building the installer may download Electron and NSIS, and installing and running the finished app works offline.
 
 Development and installed copies both use `%APPDATA%\calo\calo.sqlite`, regardless of the installation folder. Close Calo and back up the whole `%APPDATA%\calo` folder before transitioning. Keep any SQLite sidecar files with the database. Then run the setup wizard and open **Calo** from the Start menu. A Windows account without that profile starts with empty logs and default goals. Updating or uninstalling Calo preserves the profile by default.
 
@@ -83,9 +83,9 @@ Calo shows up to two decimal places for amounts and nutrients, including past lo
 
 ## Statistics
 
-Statistics shows daily calorie bars for Monday through Sunday of the week containing the selected header date. The daily average on the right is the week's total divided by seven, including unlogged days as zero. Date navigation changes the displayed week. Values use the same stored totals as the overview and reflect logged-food additions and deletions.
+Statistics shows daily calorie bars for Monday through Sunday of the week containing the selected header date. The dashed line marks your daily calorie goal. The daily average on the right is the week's total divided by seven, including unlogged days as zero. Date navigation changes the displayed week. Values use the same stored totals as the overview and reflect logged-food additions and deletions.
 
-Below the weekly chart, a monthly line chart shows weight in pounds on the left axis and daily calories on the right. Its month arrows browse independently of the header date; changing the header date resets the chart to that date's month. Weight dots represent saved readings and the line connects them; missing weights are never treated as zero. Days without calories use zero. Scroll within Statistics to view the lower chart.
+Below the weekly chart, a monthly line chart shows weight in pounds on the left axis and daily calories on the right. Click **Weight (lb)** or **Calories** in the legend to hide or show that line and its dots. The month arrows browse independently of the header date. Changing the header date resets the chart to that date's month. The weight line connects recorded readings across days without an entry. Days without calories use zero. Scroll within Statistics to view the lower chart.
 
 Beside the monthly chart, **Start weight → end weight** shows the first and last recorded weights in the displayed month. **Average weight** averages only recorded days. Both use pounds; an empty month shows dashes, and a single reading is both the start and end weight. Hover over the start/end values to see their dates.
 

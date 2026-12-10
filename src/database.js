@@ -330,6 +330,10 @@ function deleteLogEntry(id) {
   if (!result.changes) throw new Error('Log entry not found.');
 }
 
+function getCalorieGoal() {
+  return database.prepare("SELECT goal FROM nutrient_goals WHERE metric = 'calories'").get().goal;
+}
+
 function getWeeklyStatistics(selectedDate = new Date()) {
   const date = calendarDate(selectedDate);
   const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
@@ -339,7 +343,7 @@ function getWeeklyStatistics(selectedDate = new Date()) {
     return { date: day, calories: getDashboard(day).totals.calories };
   });
   const total = days.reduce((sum, day) => sum + day.calories, 0);
-  return { startDate, endDate: days[6].date, days, total, average: total / 7 };
+  return { startDate, endDate: days[6].date, days, total, average: total / 7, calorieGoal: getCalorieGoal() };
 }
 
 function getWeight(selectedDate = new Date()) {
@@ -367,8 +371,7 @@ function getMonthlyStatistics(selectedDate = new Date()) {
     const day = shiftDate(startDate, index);
     return { date: day, calories: getDashboard(day).totals.calories, weight: getWeight(day).pounds };
   });
-  const calorieGoal = database.prepare("SELECT goal FROM nutrient_goals WHERE metric = 'calories'").get().goal;
-  return { startDate, endDate: days.at(-1).date, days, calorieGoal };
+  return { startDate, endDate: days.at(-1).date, days, calorieGoal: getCalorieGoal() };
 }
 
 module.exports = { openDatabase, closeDatabase, getSettings, saveSettings, getCalorieCalculator, saveCalorieCalculator, getDashboard, saveGoal, torontoDate, listFoods, getFood, createFood, updateFood, deleteFood, logFood, quickAddFood, getLog, deleteLogEntry, getWeeklyStatistics, getWeight, saveWeight, getMonthlyStatistics };

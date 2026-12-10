@@ -5,7 +5,7 @@ const { tmpdir } = require('node:os');
 const path = require('node:path');
 const { nutrients } = require('../src/food-model');
 const { shiftDate } = require('../src/date-utils');
-const { openDatabase, closeDatabase, createFood, logFood, deleteLogEntry, getWeeklyStatistics } = require('../src/database');
+const { openDatabase, closeDatabase, createFood, logFood, deleteLogEntry, getWeeklyStatistics, saveGoal } = require('../src/database');
 
 test('weekly statistics use Monday through Sunday, include zeros, and match daily totals', () => {
   const directory = mkdtempSync(path.join(tmpdir(), 'calo-statistics-test-'));
@@ -17,6 +17,7 @@ test('weekly statistics use Monday through Sunday, include zeros, and match dail
     assert.equal(empty.startDate, '2026-12-28');
     assert.equal(empty.endDate, '2027-01-03');
     assert.equal(empty.average, 0);
+    assert.equal(empty.calorieGoal, 2000);
     assert.equal(empty.days.length, 7);
     assert.ok(empty.days.every(day => day.calories === 0));
     const entries = [];
@@ -29,6 +30,8 @@ test('weekly statistics use Monday through Sunday, include zeros, and match dail
     assert.equal(week.average, 400);
     assert.deepEqual(getWeeklyStatistics('2026-12-28'), week);
     assert.deepEqual(getWeeklyStatistics('2027-01-03'), week);
+    saveGoal('calories', 2300);
+    assert.deepEqual(getWeeklyStatistics('2026-12-30'), { ...week, calorieGoal: 2300 });
     deleteLogEntry(entries[6].id);
     assert.equal(getWeeklyStatistics('2026-12-30').average, 300);
     db.prepare('INSERT INTO daily_nutrients (date, calories) VALUES (?, ?)').run('2026-12-28', 70);

@@ -10,6 +10,7 @@ files:
   - src/renderer/assets/logos/*.{png,jpg,json}
   - fast_food_data/{dairy_queen,dominos,kfc,little_caesars,mcdonalds,pizza_pizza,popeyes,subway,tacobell,wendys}.csv
 win:
+  icon: build/calo.ico
   target:
     - target: nsis
       arch: x64
@@ -19,7 +20,7 @@ nsis:
   selectPerMachineByDefault: false
   allowToChangeInstallationDirectory: true
   createStartMenuShortcut: true
-  createDesktopShortcut: false
+  createDesktopShortcut: true
   runAfterFinish: false
   deleteAppDataOnUninstall: false
   artifactName: ${productName} Setup ${version}.${ext}

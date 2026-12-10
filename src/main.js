@@ -23,6 +23,7 @@ async function createWindow() {
     maximizable: false,
     fullscreenable: false,
     title: 'Calo',
+    icon: path.join(__dirname, 'renderer', 'assets', 'logos', 'calo-logo.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,

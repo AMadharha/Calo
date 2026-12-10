@@ -46,7 +46,10 @@
       </section>
       <section id="statistics-page" class="statistics-page" aria-labelledby="statistics-heading" hidden>
         <div class="section-heading"><h2 id="statistics-heading" tabindex="-1">Statistics</h2><button id="export-nutrition" class="plain-button" type="button">Export Nutrition PDF</button></div><p id="export-status" role="status" aria-live="polite"></p>
-        <div class="weekly-heading"><h3>Calories this week</h3></div>
+        <div class="weekly-heading">
+          <h3>Calories this week</h3>
+          <span id="calorie-goal-legend" class="calorie-goal-legend" hidden></span>
+        </div>
         <div class="weekly-statistics">
           <div class="weekly-chart-area">
             <svg id="weekly-calories-chart" viewBox="0 0 560 270" role="img" aria-label="Weekly calories, loading"></svg>
@@ -68,7 +71,10 @@
               <button id="next-month" class="date-arrow" type="button" title="Next month" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg></button>
             </div>
           </div>
-          <div class="monthly-legend"><span class="weight-legend">Weight (lb)</span><span class="calories-legend">Calories</span><span id="calorie-goal-legend" class="calorie-goal-legend">Calorie goal</span></div>
+          <div class="monthly-legend">
+            <button id="toggle-monthly-weight" class="weight-legend" type="button" aria-pressed="true" aria-controls="monthly-chart">Weight (lb)</button>
+            <button id="toggle-monthly-calories" class="calories-legend" type="button" aria-pressed="true" aria-controls="monthly-chart">Calories</button>
+          </div>
           <div class="monthly-chart-row">
             <div class="weekly-chart-area">
               <svg id="monthly-chart" viewBox="0 0 560 270" role="img" aria-label="Monthly weight and calories, loading"></svg>
